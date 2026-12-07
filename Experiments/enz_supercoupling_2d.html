@@ -1,0 +1,164 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zero-index experiments</title><style>
+:root{color-scheme:light;--ink:#243e48;--sub:#677d84;--edge:#d9e3e5;--teal:#237d80;--paper:#fbfaf8}*{box-sizing:border-box}body{margin:0;background:var(--paper);font:15px system-ui,-apple-system,sans-serif;color:var(--ink)}main{height:100dvh;min-height:450px;display:grid;grid-template-rows:44px minmax(0,1fr) 126px 22px;gap:8px;padding:10px 12px}.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}button,select{font:inherit;color:var(--ink);border:1px solid var(--edge);background:#fff;border-radius:6px;padding:7px 10px;cursor:pointer}button.active{background:#e2f0ed;border-color:#76b3ad;color:#1c6568;font-weight:650}button:disabled{opacity:.45;cursor:default}.tabs button{text-align:left;font-size:17px;font-weight:650;letter-spacing:.015em}.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,26%);gap:10px;min-height:0}.visual{border:1px solid var(--edge);border-radius:8px;background:#fff;display:grid;grid-template-rows:1fr 39px;min-height:0;overflow:hidden}.canvaswrap{position:relative;min-height:0;display:grid;place-items:center;overflow:hidden;background:#f4f6f5}#field{width:100%;height:100%;object-fit:contain;touch-action:none;cursor:crosshair}#model{position:absolute;top:10px;left:12px;font-size:11px;color:#516970;pointer-events:none;background:#ffffffd9;padding:3px 6px;border-radius:4px}#legend{position:absolute;bottom:8px;right:9px;font-size:11px;color:#536870;display:flex;align-items:center;gap:7px;pointer-events:none;background:#ffffffd9;padding:4px 6px;border-radius:4px}.ramp{width:95px;height:7px;border-radius:4px;background:linear-gradient(90deg,#e9e9e3,#4fa89f,#2e6a89,#b83b71)}.toolbar{display:flex;align-items:center;gap:5px;padding:4px 7px;border-top:1px solid var(--edge)}.toolbar button{font-size:13px;padding:5px 10px}.push{margin-left:auto}aside{background:white;border:1px solid var(--edge);border-radius:8px;padding:12px;overflow:auto;min-height:0}label{font-size:13px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:8px}output{color:var(--teal);font-variant-numeric:tabular-nums;font-weight:650}select{width:100%;margin:5px 0 9px;padding:6px 8px}input[type=range]{width:100%;accent-color:var(--teal);margin:4px 0 10px;height:15px;cursor:pointer}input[type=checkbox]{accent-color:var(--teal)}.control{margin-bottom:3px}.toggle{display:flex;justify-content:space-between;margin:9px 0}.toggle label{justify-content:flex-start}.mini{font-size:11px;color:var(--sub);line-height:1.35;margin:5px 0}details{border-top:1px solid var(--edge);margin-top:9px;padding-top:7px}summary{cursor:pointer;font-size:13px;color:var(--sub);margin-bottom:8px}.lower{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}.metrics{min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.metric,.plotbox{min-height:0;overflow:hidden;background:#fff;border:1px solid var(--edge);border-radius:7px;padding:9px 11px;min-width:0}.metric small{font-size:12px;color:var(--sub)}.metric strong{display:block;font-size:clamp(19px,2.4vw,32px);line-height:1.45;letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap}.metric em{font-size:11px;font-style:normal;color:var(--sub);display:block}.plotbox{display:grid;grid-template-rows:19px minmax(0,1fr);padding:7px 9px}.plotbar{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600}.plotbar button{font-size:11px;padding:1px 5px}#plot{width:100%;height:100%;min-height:0;display:block;object-fit:fill}footer{font-size:12px;color:var(--sub);display:flex;justify-content:space-between;align-items:center;gap:10px;white-space:nowrap;overflow:hidden}#status{overflow:hidden;text-overflow:ellipsis}#status.warn{color:#995d39}.hidden{display:none!important}.split{display:grid;grid-template-columns:1fr 1fr;gap:5px}@media(max-height:550px){main{grid-template-rows:34px minmax(0,1fr) 95px 19px;padding:6px;gap:5px}aside{padding:7px}.tabs button{padding:4px 8px;font-size:14px}.metric{padding:5px 7px}.metric strong{font-size:22px}.mini{font-size:10px}.toolbar{overflow:auto}.visual{grid-template-rows:1fr 34px}}@media(max-width:680px){main{min-height:720px;height:auto;grid-template-rows:40px 530px 160px 26px}.stage{grid-template-columns:1fr;grid-template-rows:290px 230px}.lower{grid-template-columns:1fr;grid-template-rows:70px 90px}.metrics{gap:4px}.metric strong{font-size:21px}}
+
+/* Presentation edition: typography, spacing and clear hierarchy. */
+.canvaswrap{display:block;position:relative}#field{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+:root{--paper:#fff;--ink:#203b45}main{grid-template-rows:52px minmax(0,1fr) 146px 20px;gap:9px;padding:12px 14px}.tabs button{text-align:center;font-size:clamp(20px,2.05vw,30px);font-weight:800;letter-spacing:-.02em}.stage{grid-template-columns:minmax(0,1fr) clamp(245px,27%,375px)}aside{padding:14px}label,output,select,summary{font-size:clamp(14px,1.35vw,19px);font-weight:750}select{margin:6px 0 11px;padding:8px}button{font-weight:750}aside button{font-size:clamp(13px,1.2vw,17px);padding:9px 5px}input[type=range]{margin:5px 0 10px}.control{margin-bottom:5px}.mini{font-size:12px;font-weight:600}.toggle .mini{display:none}.visual{grid-template-rows:minmax(0,1fr) 46px}.toolbar{gap:6px}.toolbar button{font-weight:750;font-size:clamp(13px,1.2vw,17px);padding:7px 10px}.metric,.plotbox{padding:11px 12px;border-radius:8px}.metric{background:#f2f6f6;border:0;display:flex;flex-direction:column;justify-content:center}.metric small{font-size:clamp(13px,1.3vw,18px);font-weight:750;color:#294c59;line-height:1.2}.metric strong{font-weight:800;font-size:clamp(25px,3.15vw,44px);line-height:1.25;color:#167d85}.metric em{font-size:clamp(11px,1vw,14px);font-weight:650;line-height:1.2}.lower{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.plotbar{font-size:clamp(13px,1.2vw,17px);font-weight:750;gap:7px}.plotbar button{font-size:clamp(12px,1.05vw,15px);padding:3px 7px;white-space:nowrap}.plotbox{grid-template-rows:26px minmax(0,1fr)}#model{font-size:clamp(12px,1.1vw,15px);font-weight:700;color:#284a58}#legend{font-size:clamp(11px,1vw,14px);font-weight:650}footer{font-weight:650;font-size:12px;line-height:1.1}.status:empty{display:none}#scope{margin-left:auto}#status:not(.warn):empty{display:none}
+@media(max-height:650px){main{grid-template-rows:40px minmax(0,1fr) 113px 16px;padding:6px 8px;gap:6px}.tabs button{font-size:20px;padding:5px}.visual{grid-template-rows:minmax(0,1fr) 38px}.toolbar button{font-size:13px;padding:5px 8px}aside{padding:9px}label,output,select,summary{font-size:14px}.control{margin-bottom:2px}select{margin:4px 0 6px;padding:5px}input[type=range]{margin:3px 0 6px}.metric{padding:7px 8px}.metric strong{font-size:28px}.metric small{font-size:13px}.metric em{font-size:11px}.plotbox{padding:5px 8px}.plotbar{font-size:13px}.plotbar button{font-size:12px}.plotbox{grid-template-rows:23px minmax(0,1fr)}footer{font-size:10px}}
+@media(max-width:680px){main{height:auto;min-height:100dvh;grid-template-rows:44px auto auto 22px}.stage{grid-template-columns:1fr;grid-template-rows:300px auto}.lower{grid-template-columns:1fr;grid-template-rows:105px 140px}.toolbar{overflow:auto}.metric strong{font-size:26px}.tabs button{font-size:19px}}
+.displayControls{background:#f1f6f5;padding:7px 8px;border-radius:7px;margin:0 0 10px}.displayControls input{margin-bottom:4px}.split.three{grid-template-columns:repeat(3,minmax(0,1fr))}.split.three button{padding:5px 3px}.displayControls label{font-size:15px}
+#qTime{margin-bottom:5px}.toolbar{overflow-x:auto;white-space:nowrap}.toolbar button{flex-shrink:0}#qTimeVal{white-space:nowrap;font-size:clamp(12px,1.1vw,15px)}#controls .split:first-child{margin-bottom:9px}
+.tabs button{white-space:nowrap;min-width:0;font-size:clamp(16px,2.05vw,30px)}
+@media(max-height:650px){.tabs button{font-size:clamp(14px,2.05vw,20px)}}
+@media(max-width:680px){.tabs button{font-size:clamp(11px,2.6vw,18px);padding:4px}}
+</style><link rel="stylesheet" href="presentation_demo.css"><style>
+html,body{height:100%;overflow:hidden}main.demo-stage{height:660px;width:1200px;min-height:0;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--scale,1));transform-origin:center;display:grid;grid-template-rows:58px minmax(0,1fr);gap:12px;padding:22px 24px}.stage{grid-template-columns:minmax(0,1fr) 325px;gap:12px}.visual{display:block;position:relative;background:#f4f6f5}.canvaswrap{height:100%;width:100%}#field{cursor:default}#model{display:none}#legend{font-size:12px}.demo-side{min-height:0;display:flex;flex-direction:column;gap:12px}.demo-side aside{padding:14px;overflow:visible;min-height:0}.demo-side aside:empty{display:none}.demo-side .metrics{display:grid;grid-template-columns:1fr;gap:8px}.demo-side .metric{min-height:93px;padding:14px}.demo-side .metric strong{font-size:42px;line-height:1.15}.demo-side .metric small{font-size:17px;font-weight:700}.demo-side .metric em{display:none}.demo-side label,.settings-body label{font-size:16px}.demo-side input[type=range]{margin:7px 0 15px}.demo-side .split{gap:8px;margin-bottom:4px}.demo-side .split button{font-size:16px;padding:10px 5px}.demo-side .plotbox{flex:1;min-height:175px;max-height:280px;grid-template-rows:30px 1fr;padding:12px}.plotbar{font-size:15px}.plotbar button{display:none}#status{font-size:13px;margin-left:auto;color:#995d39;white-space:normal;text-align:right}#status:not(.warn){display:none}.demo-stage[data-mode=transport] .plotbox{display:none}.demo-stage[data-mode=enz] #controls{display:none}.demo-stage[data-mode=quantum] #legend{display:none}.demo-stage[data-mode=transport] .metrics{grid-template-columns:1fr 1fr}.demo-stage[data-mode=transport] .metric strong{font-size:32px}.demo-stage[data-mode=transport] .metric small{font-size:15px}.settings-body .control{margin:0}.settings-body .control input{margin-bottom:8px}.settings-body .split{gap:5px}.settings-body select{font-size:14px}#scope,.demo-stage .tabs{display:none}
+.demo-stage[data-mode=quantum] .demo-side{gap:9px}.demo-stage[data-mode=quantum] #controls{padding:10px 12px}.demo-stage[data-mode=quantum] .control{margin:0}.demo-stage[data-mode=quantum] input[type=range]{margin:4px 0 7px}.demo-stage[data-mode=quantum] .split button{padding:8px 4px}.q-excite button{width:100%;padding:9px;font-size:17px}.q-excite button:disabled{opacity:.45;cursor:default}.demo-stage[data-mode=quantum] .metric{min-height:74px;padding:10px 12px}.demo-stage[data-mode=quantum] .metric strong{font-size:36px}.demo-stage[data-mode=quantum] .plotbox{min-height:165px;max-height:none;padding:9px;grid-template-rows:24px minmax(0,1fr)}.demo-stage[data-mode=quantum] #plot{object-fit:contain}
+</style></head><body><main class="demo-stage" data-mode="transport"><header class="demo-header"><h1 id="demoTitle">Supercoupling</h1><span id="status" role="status">Connecting…</span><details class="settings" id="presentationSettings"><summary>Settings</summary><div class="settings-body"><div id="advancedControls"></div><div class="toolbar" id="views"></div><div id="advancedMetric"></div><p id="clickNote" class="mini presentation-hidden">Excite prepares the fully inverted state. CLICK! marks the calculated peak of each local port-emission contribution (held for readability); individual photon detection times are not simulated.</p></div></details></header><nav class="tabs"><button id="transportTab">Supercoupling</button><button id="enzTab">ENZ Modes</button><button id="quantumTab">Superradiant Emission</button></nav><section class="stage"><div class="visual"><div class="canvaswrap"><canvas id="field" width="1000" height="500" aria-label="Computed electromagnetic field"></canvas><span id="model"></span><div id="legend"><span id="legendText"></span><span class="ramp"></span><span id="legendMax"></span></div></div></div><div class="demo-side"><aside id="controls"></aside><div class="metrics" id="metrics"></div><div class="plotbox"><div class="plotbar"><span id="plotTitle"></span><button id="plotAction">Sweep ε</button></div><canvas id="plot" width="440" height="245"></canvas></div></div></section><span id="scope" hidden></span></main><script>function resizeDemo(){document.documentElement.style.setProperty('--scale',Math.min(innerWidth/1200,innerHeight/660))}addEventListener('resize',resizeDemo);resizeDemo();</script><script src="display_scale.js"></script><script src="tm_view.js"></script><script src="solver-client.js"></script><script src="experiment_v2.js"></script>
+<!-- ENZ_MODES_CONTROLS_PATCH_BEGIN -->
+
+<style id="enz-modes-preset-style">
+#enzModesPresets{background:#fff;border:1px solid var(--edge,#d5e0e1);border-radius:8px;padding:10px 12px;min-height:0;flex-shrink:0;box-sizing:border-box;overflow:visible}
+#enzModesPresets .enz-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:8px}
+#enzModesPresets button{padding:9px 3px;font-size:14px;white-space:nowrap;min-width:0}
+#enzModesPresets button.active{background:var(--teal,#176e74);color:white;border-color:var(--teal,#176e74)}
+#enzModesPresets label{font-size:15px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px}
+#enzModesPresets input[type=range]{width:100%;margin:5px 0;accent-color:var(--teal,#176e74)}
+#enzModesPresets output{color:var(--teal,#176e74);font-variant-numeric:tabular-nums;font-weight:700}
+#enzLive{display:flex;align-items:center;justify-content:space-between;gap:6px;border-top:1px solid #d5e0e1;padding-top:8px;font-size:13px;font-weight:700}
+#enzLive strong{display:block;color:var(--teal,#176e74);font-size:24px;line-height:1.15;font-variant-numeric:tabular-nums}
+#enzModesPresets .instant-track{height:9px;position:relative;background:#dce7e7;border-radius:20px;margin:9px 0 11px;overflow:visible}
+#enzModesPresets .instant-track span{position:absolute;top:-3px;left:0;width:15px;height:15px;border-radius:50%;background:#176e74;transform:translateX(-50%)}
+#enzModesPresets #enzAmplitudeRow{margin-top:5px;font-size:13px;font-weight:600}
+#enzModesPresets #enzDelta{margin:4px 0 6px}
+#enzModesPresets #enzInstant{font-size:15px;color:#176e74}
+#enzLive>div:last-child{text-align:right}#enzProgress{font-size:12px;color:#627983;font-weight:600;margin-top:5px}#enzProgress:empty{display:none}
+.demo-stage[data-mode="enz"] .demo-side .plotbox{flex:1;min-height:165px;max-height:280px}
+.demo-stage[data-mode="enz"] .demo-side{gap:9px}.demo-stage[data-mode="enz"] .demo-side .metric{min-height:70px;padding:9px 12px}.demo-stage[data-mode="enz"] .demo-side .metric strong{font-size:36px}
+</style>
+<script id="enz-modes-preset-script">
+(() => {
+'use strict';
+const BASE=0, DETUNE=.7, MOD_MAX=2.0, N=36;
+let amp=1.0, period=1.0, selected=null, bank=null, bankKey='', busy=false, generation=0, abort=null, raf=0, started=0, lastPaint=-Infinity, tau=0, currentT=null, currentA=null, problem='';
+const get=id=>document.getElementById(id);
+const originalControls=controls, originalMetrics=renderMetrics, originalPlot=drawPlot, originalSchedule=schedule;
+const grid=Array.from({length:N+1},(_,i)=>MOD_MAX*(i/N)**1.4);
+const epsAt=t=>amp*(1-Math.cos(2*Math.PI*t))/2;
+function key(){const s=payload();delete s.eps;return JSON.stringify(s)}
+function mode(){if(selected==='modulate')return 'modulate'; if(Math.abs(state.eps-BASE)<=.001001)return 'tune'; if(Math.abs(state.eps-DETUNE)<=.001001)return 'detune'; return selected||''}
+function stop(){generation++;abort?.abort();abort=null;cancelAnimationFrame(raf);raf=0;busy=false;currentT=currentA=null;problem='';}
+function bracket(e){let hi=1;while(hi<grid.length-1&&grid[hi]<e)hi++;const lo=Math.max(0,hi-1), denom=(grid[hi]-grid[lo])||1, f=Math.max(0,Math.min(1,(e-grid[lo])/denom));return {lo,hi,f};}
+function value(e,k){const {lo,hi,f}=bracket(e);return bank[lo].metrics[k]*(1-f)+bank[hi].metrics[k]*f;}
+function sync(){const p=get('enzModesPresets'); if(!p||!isSOI())return;
+  for(const b of p.querySelectorAll('[data-enz-mode]')){const active=b.dataset.enzMode===mode();b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));}
+  const mod = selected==='modulate';
+  get('enzEpsVal').value=Number(state.eps).toFixed(3);
+  get('enzEps').value=String(state.eps);
+  get('enzAmpWrap').style.display=mod?'block':'none';
+  get('enzPeriodWrap').style.display=mod?'block':'none';
+  get('enzAmp').value=String(amp); get('enzAmpVal').value=amp.toFixed(2);
+  get('enzPeriod').value=String(period); get('enzPeriodVal').value=period.toFixed(2)+' s';
+  get('enzTransmission').textContent=(currentT!==null&&mod&&!busy?100*currentT:data?.metrics&&data.valid?100*data.metrics.T:null)?.toFixed?((currentT!==null&&mod&&!busy?100*currentT:100*data.metrics.T).toFixed(1)+'%'):'—';
+  if(mod&&!busy&&currentA!==null){const a=get('metrics')?.querySelector('.metric strong'); if(a)a.textContent=(100*currentA).toFixed(1)+'%';}
+  if(!busy)get('enzProgress').textContent=problem;
+}
+function chart(){if(!isSOI()||selected!=='modulate'){originalPlot(); return;}
+  get('plotTitle').textContent='Periodic modulation';
+  if(!bank||busy){pc.clearRect(0,0,plot.width,plot.height);pc.save();pc.font='600 15px system-ui';pc.fillStyle='#627983';pc.textAlign='center';pc.fillText(get('enzProgress').textContent||'Preparing modulation…',plot.width/2,plot.height/2);pc.restore();return;}
+  const W=plot.width,H=plot.height,L=52,R=W-47,U=28,B=H-35, h=B-U, w=R-L;
+  pc.save();pc.clearRect(0,0,W,H);pc.font='600 13px system-ui';pc.textBaseline='middle';
+  for(const y of [0,.5,1]){const yy=B-h*y;pc.strokeStyle='#e2e9e9';pc.lineWidth=1;pc.beginPath();pc.moveTo(L,yy);pc.lineTo(R,yy);pc.stroke();pc.textAlign='right';pc.fillStyle='#176e74';pc.fillText(Math.round(y*100)+'%',L-5,yy);pc.textAlign='left';pc.fillStyle='#b07832';pc.fillText((y*MOD_MAX).toFixed(1),R+5,yy);}
+  pc.strokeStyle='#9fb4b9';pc.beginPath();pc.moveTo(L,U);pc.lineTo(L,B);pc.lineTo(R,B);pc.lineTo(R,U);pc.stroke();
+  function line(color,fn,dash=[]){pc.strokeStyle=color;pc.lineWidth=2.5;pc.setLineDash(dash);pc.beginPath();for(let i=0;i<=200;i++){const t=i/200,x=L+w*t,y=B-h*fn(t);i?pc.lineTo(x,y):pc.moveTo(x,y);}pc.stroke();pc.setLineDash([]);}  
+  line('#176e74',t=>value(epsAt(t),'T')); line('#b07832',t=>epsAt(t)/MOD_MAX,[5,3]);
+  pc.font='700 13px system-ui';pc.textAlign='left';pc.fillStyle='#176e74';pc.fillText('Transmission',L,11);pc.textAlign='right';pc.fillStyle='#b07832';pc.fillText('Re ε(t)',R,11);
+  for(const t of [0,.5,1]){pc.textAlign=t===0?'left':t===1?'right':'center';pc.fillStyle='#627983';pc.fillText((t*period).toFixed(1),L+w*t,B+11);} pc.textAlign='center'; pc.fillText('Time (s)',(L+R)/2,H-7);
+  const x=L+w*tau; pc.strokeStyle='#52656b'; pc.lineWidth=1; pc.setLineDash([3,3]); pc.beginPath(); pc.moveTo(x,U); pc.lineTo(x,B); pc.stroke(); pc.setLineDash([]);
+  for(const [y,c] of [[currentT,'#176e74'],[state.eps/MOD_MAX,'#b07832']]){ if(y===null)continue; pc.fillStyle=c; pc.beginPath(); pc.arc(x,B-h*y,4,0,Math.PI*2); pc.fill(); }
+  pc.restore();
+}
+function frame(now){if(selected!=='modulate'||!isSOI()||!bank||busy){raf=0;return;} if(!started)started=now; tau=((now-started)%(period*1000))/(period*1000);
+  if(now-lastPaint>=30){ lastPaint=now; state.eps=epsAt(tau); const {lo,hi,f}=bracket(state.eps), next=bank[f<.5?lo:hi]; const changed=data!==next; data=next; currentT=value(state.eps,'T'); currentA=value(state.eps,'A'); if(changed){revision++; fieldRaster=null; originalMetrics();}
+    if(get('eps'))get('eps').value=String(state.eps); if(get('epsVal'))get('epsVal').value=state.eps.toFixed(3); get('plotTitle').textContent='Periodic modulation'; sync(); draw(); chart(); }
+  raf=requestAnimationFrame(frame);
+}
+function play(){busy=false;problem='';started=0;lastPaint=-Infinity;tau=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);sync();}
+async function modulate(){if(!isSOI())return; stop(); selected='modulate'; const k=key(); if(bank&&bankKey===k){play(); return;}
+  clearTimeout(timer); requestId++; controller?.abort(); sweepController?.abort(); sweepRun++; sweep=[];
+  busy=true; const id=generation, s=payload(); abort=new AbortController(); const signal=abort.signal; sync(); chart();
+  try{ const samples=[]; for(let i=0;i<grid.length;i++){ if(id!==generation||!isSOI())return; get('enzProgress').textContent=`Preparing modulation ${i+1}/${grid.length}`; chart(); const d=await post({...s,eps:grid[i]},signal); if(id!==generation||!isSOI())return; if(!d.valid||!Number.isFinite(d.metrics?.T)||!Number.isFinite(d.metrics?.A))throw Error('TM power audit failed'); samples.push(decode(d)); } if(id!==generation||!isSOI())return; bank=samples; bankKey=k; play(); }
+  catch(e){ if(id!==generation||e.name==='AbortError')return; busy=false; selected=null; problem='Modulation unavailable: '+e.message; sync(); originalPlot(); }
+}
+function apply(m){ if(!isSOI())return; if(m==='modulate'){ modulate(); return; } stop(); selected=m; state.eps=(m==='tune'?BASE:DETUNE); if(get('eps'))get('eps').value=String(state.eps); if(get('epsVal'))get('epsVal').value=state.eps.toFixed(3); sync(); originalSchedule(0); }
+function setStaticEps(v,immediate=false){ stop(); selected=null; state.eps=Math.max(0,Math.min(MOD_MAX,v)); if(get('eps'))get('eps').value=String(state.eps); if(get('epsVal'))get('epsVal').value=state.eps.toFixed(3); sync(); if(immediate)originalSchedule(0); }
+function mount(){ get('enzModesPresets')?.remove(); stop(); selected=null; if(!isSOI())return;
+  const p=document.createElement('section'); p.id='enzModesPresets'; p.setAttribute('aria-label','ENZ operating point');
+  p.innerHTML=`<div class="enz-buttons"><button type="button" data-enz-mode="tune">Tune (ENZ)</button><button type="button" data-enz-mode="detune">Detune</button><button type="button" data-enz-mode="modulate">Modulate</button></div><label for="enzEps">Re ε <output id="enzEpsVal">${Number(state.eps).toFixed(3)}</output></label><input id="enzEps" type="range" min="0" max="2" step="0.001" value="${Number(state.eps)}" aria-label="Real permittivity"><div id="enzPeriodWrap"><label for="enzPeriod">Period <output id="enzPeriodVal">${period.toFixed(2)} s</output></label><input id="enzPeriod" type="range" min="0.25" max="3" step="0.01" value="${period}" aria-label="Modulation period"></div><div id="enzAmpWrap"><label for="enzAmp">Amplitude <output id="enzAmpVal">${amp.toFixed(2)}</output></label><input id="enzAmp" type="range" min="0" max="2" step="0.01" value="${amp}" aria-label="Modulation amplitude"></div><div id="enzLive"><div>Transmission<strong id="enzTransmission">—</strong></div></div><div id="enzProgress" role="status"></div>`;
+  const side=document.querySelector('.demo-side'); if(side)side.prepend(p); else get('controls').prepend(p); const old=get('tuneENZ')?.parentElement; if(old&&old.contains(get('detuneENZ')))old.style.display='none';
+  for(const b of p.querySelectorAll('[data-enz-mode]'))b.onclick=()=>apply(b.dataset.enzMode);
+  get('enzEps').oninput=e=>{ state.eps=Math.max(0,Math.min(MOD_MAX,Number(e.target.value))); get('enzEpsVal').value=state.eps.toFixed(3); sync(); };
+  get('enzEps').onchange=e=>{ setStaticEps(Number(e.target.value), true); };
+  get('enzAmp').oninput=e=>{ amp=Math.max(0,Math.min(MOD_MAX,Number(e.target.value))); sync(); if(selected==='modulate'&&!busy)chart(); };
+  get('enzPeriod').oninput=e=>{ period=Math.max(.25,Math.min(3,Number(e.target.value))); sync(); if(selected==='modulate'&&!busy)chart(); };
+  sync();
+}
+controls=function(...args){const result=originalControls.apply(this,args); mount(); return result;};
+renderMetrics=function(...args){const result=originalMetrics.apply(this,args); if(selected==='modulate'&&!busy&&bank)get('plotTitle').textContent='Periodic modulation'; sync(); return result;};
+drawPlot=function(...args){if(isSOI()&&selected==='modulate'&&bank&&!busy)return chart(); return originalPlot.apply(this,args);};
+schedule=function(...args){ if(selected==='modulate'){ stop(); selected=null; } sync(); return originalSchedule.apply(this,args); };
+mount();
+})();
+</script>
+
+<!-- ENZ_MODES_CONTROLS_PATCH_END -->
+
+<!-- BOTTOM_LEFT_VIEW_SELECTOR_BEGIN -->
+<style id="bottom-left-view-selector-style">
+#views > button[data-view]{display:none!important}
+#bottomLeftViews{position:absolute;left:12px;bottom:10px;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:4px;max-width:calc(100% - 24px);padding:4px;background:rgba(251,250,248,.96);border:1px solid #d5e0e1;border-radius:8px;box-sizing:border-box;pointer-events:auto}
+#bottomLeftViews button{font:700 13px/1.2 Arial,Helvetica,sans-serif;white-space:nowrap;min-width:0;padding:7px 10px;border:1px solid transparent;border-radius:5px;background:transparent;color:#47616a;cursor:pointer}
+#bottomLeftViews button:hover{background:#e5efee}
+#bottomLeftViews button.active{background:#176e74;color:#fff;border-color:#176e74}
+#bottomLeftViews button:focus-visible{outline:2px solid #d99548;outline-offset:1px}
+#bottomLeftViews:empty{display:none}
+/* Separate the colour legend from the selector on compact screens. */
+@media(max-width:850px){#bottomLeftViews{left:7px;bottom:7px;gap:2px;padding:3px}#bottomLeftViews button{font-size:12px;padding:6px 7px}.canvaswrap:has(#bottomLeftViews) #legend{bottom:47px}}
+</style>
+<script id="bottom-left-view-selector-script">
+(() => {
+'use strict';
+const source=document.getElementById('views');
+const wrap=document.getElementById('field')?.closest('.canvaswrap');
+if(!source||!wrap||typeof views!=='function')return;
+const bar=document.createElement('div');bar.id='bottomLeftViews';bar.setAttribute('role','group');bar.setAttribute('aria-label','Field visualisation');wrap.appendChild(bar);
+const labels={
+ transport:{'Phase':['Phase','Spatial magnetic-field phase'],'|E|²':['|E|²','Electric field intensity'],'Flow':['Poynting','Time-averaged Poynting vector']},
+ enz:{'E⊥ + Flow':['E⊥ + S','Normal electric field and Poynting arrows'],'Poynting':['Poynting','Axial Poynting flux'],'Hᵧ':['Hᵧ','Magnetic field'],'Envelope':['|E⊥|','Normal electric-field amplitude envelope']},
+ quantum:{'Pulse':['Emission','Time-resolved collective emission'],'Bright mode':['Bright mode','Static collective bright-mode field amplitude'],'Phase':['Mode phase','Phase of the static bright eigenchannel'],'|E|²':['Mode |E|²','Electric field intensity of the static bright eigenchannel']}
+};
+function refresh(){
+ const group=isQ()?'quantum':isSOI()?'enz':'transport';
+ const original=[...source.querySelectorAll('button[data-view]')];
+ const signature=JSON.stringify([group,...original.map(b=>b.dataset.view)]);
+ if(bar.dataset.signature!==signature){
+  bar.replaceChildren();bar.dataset.signature=signature;
+  for(const src of original){
+   const v=src.dataset.view, [label,title]=labels[group][v]||[src.textContent,src.textContent];
+   const b=document.createElement('button');b.type='button';b.dataset.view=v;b.textContent=label;b.title=title;
+   b.addEventListener('click',()=>{const current=[...source.querySelectorAll('button[data-view]')].find(x=>x.dataset.view===v);if(current&&!current.disabled)current.click();});bar.appendChild(b);
+  }
+ }
+ for(const b of bar.children){const src=original.find(x=>x.dataset.view===b.dataset.view);const active=!!src?.classList.contains('active');b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));b.disabled=!!src?.disabled;}
+ // If the legend and the controls would overlap, stack the legend above them.
+ const legend=document.getElementById('legend');if(legend){legend.style.bottom='';const a=bar.getBoundingClientRect(), l=legend.getBoundingClientRect();if(l.width&&a.right+8>l.left){legend.style.bottom=(bar.offsetHeight+18)+'px';}}
+}
+const originalViews=views;
+views=function(...args){const result=originalViews.apply(this,args);refresh();return result;};
+refresh();
+window.addEventListener('resize',refresh);
+// Keep Settings controls, reset, and Excite behaviour intact; only mirror view buttons.
+})();
+</script>
+<!-- BOTTOM_LEFT_VIEW_SELECTOR_END -->
+</body></html>

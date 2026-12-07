@@ -1,0 +1,512 @@
+{
+  "test": "Native Python, original endpoint routing vs packaged dispatch. Not WebAssembly execution.",
+  "results": [
+    {
+      "name": "straight",
+      "settings": {
+        "eps": 1,
+        "loss": 0.0001,
+        "resolution": 1,
+        "material": "emnz",
+        "geometry": "straight"
+      },
+      "exact_match": true,
+      "original_metrics": {
+        "T": 0.9963687680236588,
+        "R": 5.074049685323829e-14,
+        "A": 0.0036312319762943587,
+        "phase": 100.573836361511,
+        "residual": 3.912235119196694e-15
+      },
+      "packaged_metrics": {
+        "T": 0.9963687680236588,
+        "R": 5.074049685323829e-14,
+        "A": 0.0036312319762943587,
+        "phase": 100.573836361511,
+        "residual": 3.912235119196694e-15
+      },
+      "original_sha256": "3952d892205b92986fb40ef4c20454675452f4522d2b8cffa28d6942f1f6e458",
+      "packaged_sha256": "3952d892205b92986fb40ef4c20454675452f4522d2b8cffa28d6942f1f6e458"
+    },
+    {
+      "name": "bend",
+      "settings": {
+        "eps": 1,
+        "loss": 0.0001,
+        "resolution": 1,
+        "material": "emnz",
+        "geometry": "bend"
+      },
+      "exact_match": true,
+      "original_metrics": {
+        "T": 0.006235491004109198,
+        "R": 0.9905721405676764,
+        "A": 0.003192368428212647,
+        "phase": 111.37045967773513,
+        "residual": 1.7069679003611782e-15
+      },
+      "packaged_metrics": {
+        "T": 0.006235491004109198,
+        "R": 0.9905721405676764,
+        "A": 0.003192368428212647,
+        "phase": 111.37045967773513,
+        "residual": 1.7069679003611782e-15
+      },
+      "original_sha256": "ec6345518f7468c016f1f988c6faf322a328b7a0a84a3ea39e379d7361e07618",
+      "packaged_sha256": "ec6345518f7468c016f1f988c6faf322a328b7a0a84a3ea39e379d7361e07618"
+    },
+    {
+      "name": "channel",
+      "settings": {
+        "eps": 0.01,
+        "loss": 0.0001,
+        "resolution": 2,
+        "material": "enz",
+        "geometry": "channel"
+      },
+      "exact_match": true,
+      "original_metrics": {
+        "T": 0.9551808675007863,
+        "R": 0.023370245568437455,
+        "A": 0.021448886930785272,
+        "phase": 44.477304801252416,
+        "residual": 9.072603779358701e-15
+      },
+      "packaged_metrics": {
+        "T": 0.9551808675007863,
+        "R": 0.023370245568437455,
+        "A": 0.021448886930785272,
+        "phase": 44.477304801252416,
+        "residual": 9.072603779358701e-15
+      },
+      "original_sha256": "f1d73ddc06d6ce5c6620c86b0d414b2fa02dd3c0e8e8a04a41a613a1b8832966",
+      "packaged_sha256": "f1d73ddc06d6ce5c6620c86b0d414b2fa02dd3c0e8e8a04a41a613a1b8832966"
+    },
+    {
+      "name": "crc",
+      "settings": {
+        "eps": 0.001,
+        "loss": 0.0001,
+        "resolution": 2,
+        "material": "emnz",
+        "geometry": "crc"
+      },
+      "exact_match": true,
+      "original_metrics": {
+        "T": 0.9887634691138373,
+        "R": 0.0019644359010021263,
+        "A": 0.009272095138288371,
+        "phase": 0.7422201581454003,
+        "residual": 1.5312777608411654e-10
+      },
+      "packaged_metrics": {
+        "T": 0.9887634691138373,
+        "R": 0.0019644359010021263,
+        "A": 0.009272095138288371,
+        "phase": 0.7422201581454003,
+        "residual": 1.5312777608411654e-10
+      },
+      "original_sha256": "f18c543ace578e0f83828c3a986626cf84166fbe7ccc0b88dbe40b63399df716",
+      "packaged_sha256": "f18c543ace578e0f83828c3a986626cf84166fbe7ccc0b88dbe40b63399df716"
+    },
+    {
+      "name": "blob",
+      "settings": {
+        "eps": 0.005,
+        "loss": 0.0001,
+        "resolution": 1,
+        "material": "emnz",
+        "geometry": "blob"
+      },
+      "exact_match": true,
+      "original_metrics": {
+        "T": 0.9675275143230245,
+        "R": 0.02488307056168034,
+        "A": 0.007589415116052566,
+        "phase": 0.3254873617851031,
+        "residual": 7.574366481244432e-13
+      },
+      "packaged_metrics": {
+        "T": 0.9675275143230245,
+        "R": 0.02488307056168034,
+        "A": 0.007589415116052566,
+        "phase": 0.3254873617851031,
+        "residual": 7.574366481244432e-13
+      },
+      "original_sha256": "6b938712f1b71c032f0af5ac4d585e9916dcce1a954618042be24b96387a93ba",
+      "packaged_sha256": "6b938712f1b71c032f0af5ac4d585e9916dcce1a954618042be24b96387a93ba"
+    },
+    {
+      "name": "defect",
+      "settings": {
+        "eps": 0.005,
+        "loss": 0.0001,
+        "resolution": 1,
+        "material": "emnz",
+        "geometry": "blob",
+        "defect": {
+          "enabled": true,
+          "type": "pec",
+          "x": 0.5,
+          "y": 0.5,
+          "radius": 0.045
+        }
+      },
+      "exact_match": true,
+      "original_metrics": {
+        "T": 0.9684501735436448,
+        "R": 0.024043493749326524,
+        "A": 0.007506332707854643,
+        "phase": 0.3388400235617224,
+        "residual": 8.259877157246187e-13
+      },
+      "packaged_metrics": {
+        "T": 0.9684501735436448,
+        "R": 0.024043493749326524,
+        "A": 0.007506332707854643,
+        "phase": 0.3388400235617224,
+        "residual": 8.259877157246187e-13
+      },
+      "original_sha256": "d5121ce916e36d6a15e2e776e13c3f575db34f72b36a38e65c449204755374e0",
+      "packaged_sha256": "d5121ce916e36d6a15e2e776e13c3f575db34f72b36a38e65c449204755374e0"
+    },
+    {
+      "name": "tm_tuned",
+      "settings": {
+        "geometry": "soi",
+        "eps": 0,
+        "loss": 0.005,
+        "thickness": 2,
+        "length": 18,
+        "tmMesh": 1
+      },
+      "exact_match": true,
+      "original_metrics": {
+        "T": 0.009603772114231652,
+        "R": 0.013689736282508422,
+        "A": 0.9767064916063855,
+        "Tguided": 0.005008730367430794,
+        "residual": 3.1256108812272032e-12,
+        "overlap": 0.9432323271806786,
+        "powerFraction": 0.007602424508182474,
+        "sectionX": 3.62,
+        "tangentialRatio": 7282.918851374358
+      },
+      "packaged_metrics": {
+        "T": 0.009603772114231652,
+        "R": 0.013689736282508422,
+        "A": 0.9767064916063855,
+        "Tguided": 0.005008730367430794,
+        "residual": 3.1256108812272032e-12,
+        "overlap": 0.9432323271806786,
+        "powerFraction": 0.007602424508182474,
+        "sectionX": 3.62,
+        "tangentialRatio": 7282.918851374358
+      },
+      "original_sha256": "1ff9ef7ed3990c4cf63367e73c668367e82ccf3c755682544538b395a529682d",
+      "packaged_sha256": "1ff9ef7ed3990c4cf63367e73c668367e82ccf3c755682544538b395a529682d"
+    },
+    {
+      "name": "tm_detuned",
+      "settings": {
+        "geometry": "soi",
+        "eps": 0.7,
+        "loss": 0.005,
+        "thickness": 2,
+        "length": 18,
+        "tmMesh": 1
+      },
+      "exact_match": true,
+      "original_metrics": {
+        "T": 0.9957396244054116,
+        "R": 1.703798214829494e-07,
+        "A": 0.004260205214728277,
+        "Tguided": 0.9957334190426268,
+        "residual": 3.8610607766553784e-14,
+        "overlap": 0.011977522775311741,
+        "powerFraction": 0.0031384282944272586,
+        "sectionX": 3.62,
+        "tangentialRatio": 5.567808447064103
+      },
+      "packaged_metrics": {
+        "T": 0.9957396244054116,
+        "R": 1.703798214829494e-07,
+        "A": 0.004260205214728277,
+        "Tguided": 0.9957334190426268,
+        "residual": 3.8610607766553784e-14,
+        "overlap": 0.011977522775311741,
+        "powerFraction": 0.0031384282944272586,
+        "sectionX": 3.62,
+        "tangentialRatio": 5.567808447064103
+      },
+      "original_sha256": "7d32075724cd2496d6150b1d0f7d49c663e02737f7b1c362209e8febf7ad8b11",
+      "packaged_sha256": "7d32075724cd2496d6150b1d0f7d49c663e02737f7b1c362209e8febf7ad8b11"
+    },
+    {
+      "name": "quantum_tuned",
+      "settings": {
+        "experiment": "superradiance",
+        "qGeometry": "blob",
+        "material": "enz",
+        "loss": 0.0001,
+        "resolution": 1,
+        "N": 3,
+        "angle": 90,
+        "eps": 0.05
+      },
+      "exact_match": true,
+      "original_metrics": {
+        "single": 3.1790194094876805,
+        "bright": 9.448464082045195,
+        "dark": 0.32756690646488373,
+        "portSingle": 2.777555548523793,
+        "residual": 3.153805932955455e-15,
+        "p": 1.1494971311908313,
+        "burst": true,
+        "peakRatio": 1.0525800147831534,
+        "brightShare": 0.9323185134567458,
+        "dickeWeight": 0.9753578684386133,
+        "peakTime": 0.04124192507772611,
+        "correlationAudit": 5.329070518200751e-15
+      },
+      "packaged_metrics": {
+        "single": 3.1790194094876805,
+        "bright": 9.448464082045195,
+        "dark": 0.32756690646488373,
+        "portSingle": 2.777555548523793,
+        "residual": 3.153805932955455e-15,
+        "p": 1.1494971311908313,
+        "burst": true,
+        "peakRatio": 1.0525800147831534,
+        "brightShare": 0.9323185134567458,
+        "dickeWeight": 0.9753578684386133,
+        "peakTime": 0.04124192507772611,
+        "correlationAudit": 5.329070518200751e-15
+      },
+      "original_sha256": "8eaefc46ed6fb6420045fa7b895e347e4c961e47c6db11c8bfa3c3bd6e745307",
+      "packaged_sha256": "8eaefc46ed6fb6420045fa7b895e347e4c961e47c6db11c8bfa3c3bd6e745307"
+    },
+    {
+      "name": "quantum_detuned",
+      "settings": {
+        "experiment": "superradiance",
+        "qGeometry": "blob",
+        "material": "enz",
+        "loss": 0.0001,
+        "resolution": 1,
+        "N": 3,
+        "angle": 90,
+        "eps": 1
+      },
+      "exact_match": true,
+      "original_metrics": {
+        "single": 0.33618300780278765,
+        "bright": 1.6135173729789265,
+        "dark": 0.02554899193172714,
+        "portSingle": 0.32454634809067723,
+        "residual": 9.408208482247962e-15,
+        "p": 1.484272718487383,
+        "burst": false,
+        "peakRatio": 1.027430359954873,
+        "brightShare": 0.9433749114106025,
+        "dickeWeight": 0.7656705303365405,
+        "peakTime": 0.17968106057108507,
+        "correlationAudit": 5.551115123125783e-16
+      },
+      "packaged_metrics": {
+        "single": 0.33618300780278765,
+        "bright": 1.6135173729789265,
+        "dark": 0.02554899193172714,
+        "portSingle": 0.32454634809067723,
+        "residual": 9.408208482247962e-15,
+        "p": 1.484272718487383,
+        "burst": false,
+        "peakRatio": 1.027430359954873,
+        "brightShare": 0.9433749114106025,
+        "dickeWeight": 0.7656705303365405,
+        "peakTime": 0.17968106057108507,
+        "correlationAudit": 5.551115123125783e-16
+      },
+      "original_sha256": "3607142d04a508244f1a9e21ac1f5e6864f633b92afaa8f762ca88d03620ba95",
+      "packaged_sha256": "3607142d04a508244f1a9e21ac1f5e6864f633b92afaa8f762ca88d03620ba95"
+    },
+    {
+      "name": "channel_full_mesh",
+      "settings": {
+        "eps": 0.01,
+        "loss": 0.0001,
+        "resolution": 5,
+        "material": "enz",
+        "geometry": "channel"
+      },
+      "exact_match": true,
+      "original_metrics": {
+        "T": 0.972388290585308,
+        "R": 0.006049585876436161,
+        "A": 0.02156212353823392,
+        "phase": 43.62476393824491,
+        "residual": 2.1958129758914424e-14
+      },
+      "packaged_metrics": {
+        "T": 0.972388290585308,
+        "R": 0.006049585876436161,
+        "A": 0.02156212353823392,
+        "phase": 43.62476393824491,
+        "residual": 2.1958129758914424e-14
+      },
+      "original_sha256": "9e8ec53ef2613619b1327676228c5de4d251d33798122839c95d49355e623ffa",
+      "packaged_sha256": "9e8ec53ef2613619b1327676228c5de4d251d33798122839c95d49355e623ffa"
+    },
+    {
+      "name": "crc_full_mesh",
+      "settings": {
+        "eps": 0.001,
+        "loss": 0.0001,
+        "resolution": 5,
+        "material": "emnz",
+        "geometry": "crc"
+      },
+      "exact_match": true,
+      "original_metrics": {
+        "T": 0.9856461002114112,
+        "R": 0.005459562034547176,
+        "A": 0.008894340183721762,
+        "phase": 0.712225706879259,
+        "residual": 2.4296801289652725e-09
+      },
+      "packaged_metrics": {
+        "T": 0.9856461002114112,
+        "R": 0.005459562034547176,
+        "A": 0.008894340183721762,
+        "phase": 0.712225706879259,
+        "residual": 2.4296801289652725e-09
+      },
+      "original_sha256": "815d8a05da1304d521fa1317d9e009399c0b61664efd4fd5540fd32dc246ed5e",
+      "packaged_sha256": "815d8a05da1304d521fa1317d9e009399c0b61664efd4fd5540fd32dc246ed5e"
+    },
+    {
+      "name": "quantum_default",
+      "settings": {
+        "experiment": "superradiance",
+        "qGeometry": "blob",
+        "material": "enz",
+        "loss": 0.0001,
+        "resolution": 2,
+        "N": 6,
+        "angle": 90,
+        "eps": 0.05
+      },
+      "exact_match": true,
+      "original_metrics": {
+        "single": 3.2898470644438955,
+        "bright": 18.334503623959034,
+        "dark": 0.3196857649129701,
+        "portSingle": 2.8849841031605523,
+        "residual": 4.478214733618925e-15,
+        "p": 1.2966491681163737,
+        "burst": true,
+        "peakRatio": 1.4650322199669883,
+        "brightShare": 0.9129199444858795,
+        "dickeWeight": 0.907247205480247,
+        "peakTime": 0.06819893066169883,
+        "correlationAudit": 5.329070518200751e-15
+      },
+      "packaged_metrics": {
+        "single": 3.2898470644438955,
+        "bright": 18.334503623959034,
+        "dark": 0.3196857649129701,
+        "portSingle": 2.8849841031605523,
+        "residual": 4.478214733618925e-15,
+        "p": 1.2966491681163737,
+        "burst": true,
+        "peakRatio": 1.4650322199669883,
+        "brightShare": 0.9129199444858795,
+        "dickeWeight": 0.907247205480247,
+        "peakTime": 0.06819893066169883,
+        "correlationAudit": 5.329070518200751e-15
+      },
+      "original_sha256": "4eade18ee6d023d45af0baa089b46eb5941b34f1ec820d59d0e1f911b75643a5",
+      "packaged_sha256": "4eade18ee6d023d45af0baa089b46eb5941b34f1ec820d59d0e1f911b75643a5"
+    },
+    {
+      "name": "quantum_default_detuned",
+      "settings": {
+        "experiment": "superradiance",
+        "qGeometry": "blob",
+        "material": "enz",
+        "loss": 0.0001,
+        "resolution": 2,
+        "N": 6,
+        "angle": 90,
+        "eps": 1
+      },
+      "exact_match": true,
+      "original_metrics": {
+        "single": 0.35770045116422927,
+        "bright": 2.7670568781799902,
+        "dark": 0.000930083430176413,
+        "portSingle": 0.34623042062950005,
+        "residual": 1.091161067420622e-14,
+        "p": 1.2513039316079406,
+        "burst": true,
+        "peakRatio": 1.1930627912219294,
+        "brightShare": 0.9092068625501788,
+        "dickeWeight": 0.49472526349351176,
+        "peakTime": 0.25286480309157056,
+        "correlationAudit": 1.3322676295501878e-15
+      },
+      "packaged_metrics": {
+        "single": 0.35770045116422927,
+        "bright": 2.7670568781799902,
+        "dark": 0.000930083430176413,
+        "portSingle": 0.34623042062950005,
+        "residual": 1.091161067420622e-14,
+        "p": 1.2513039316079406,
+        "burst": true,
+        "peakRatio": 1.1930627912219294,
+        "brightShare": 0.9092068625501788,
+        "dickeWeight": 0.49472526349351176,
+        "peakTime": 0.25286480309157056,
+        "correlationAudit": 1.3322676295501878e-15
+      },
+      "original_sha256": "5f46526917d604f4ac5c6dbdd6d8f0f81e306430f6ed076bba61400258808ae4",
+      "packaged_sha256": "5f46526917d604f4ac5c6dbdd6d8f0f81e306430f6ed076bba61400258808ae4"
+    },
+    {
+      "name": "tm_fine_mesh",
+      "settings": {
+        "geometry": "soi",
+        "eps": 0.001,
+        "loss": 0.005,
+        "thickness": 2,
+        "length": 18,
+        "tmMesh": 2
+      },
+      "exact_match": true,
+      "original_metrics": {
+        "T": 0.014032576471875662,
+        "R": 0.010920040800749134,
+        "A": 0.9750473827271757,
+        "Tguided": 0.009215469997448204,
+        "residual": 1.9950707752514063e-13,
+        "overlap": 0.9388174725177705,
+        "powerFraction": 0.012293119306004833,
+        "sectionX": 3.61,
+        "tangentialRatio": 6640.358529087606
+      },
+      "packaged_metrics": {
+        "T": 0.014032576471875662,
+        "R": 0.010920040800749134,
+        "A": 0.9750473827271757,
+        "Tguided": 0.009215469997448204,
+        "residual": 1.9950707752514063e-13,
+        "overlap": 0.9388174725177705,
+        "powerFraction": 0.012293119306004833,
+        "sectionX": 3.61,
+        "tangentialRatio": 6640.358529087606
+      },
+      "original_sha256": "8f7bcf9dcad1e182c8c573b115f826e1ed66d81fc4857ebcf0134bebde98f84e",
+      "packaged_sha256": "8f7bcf9dcad1e182c8c573b115f826e1ed66d81fc4857ebcf0134bebde98f84e"
+    }
+  ]
+}
